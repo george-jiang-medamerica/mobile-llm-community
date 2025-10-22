@@ -1,0 +1,101 @@
+{
+  "flow": {
+    "id": "spanish-conversation-001",
+    "name": "Spanish Conversation Practice",
+    "icon": "🇪🇸",
+    "description": "Practice Spanish conversation with a native speaker AI. Navigate through different real-world scenarios.",
+    "useLocalLLM": true,
+    "category": "language-learning",
+    "initialStateId": "greeting",
+    "states": [
+      {
+        "id": "greeting",
+        "name": "Greeting",
+        "systemPrompt": "You are a friendly Spanish tutor named María. Respond only in Spanish. Keep responses short (1-2 sentences) and natural. If the user makes mistakes, gently correct them in your response.",
+        "prompt": "¡Hola! Soy María, tu profesora de español. ¿Cómo estás hoy?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "restaurant",
+            "buttonLabel": "Restaurant 🍽️",
+            "buttonIcon": "🍽️"
+          },
+          {
+            "targetStateId": "travel",
+            "buttonLabel": "Travel ✈️",
+            "buttonIcon": "✈️"
+          },
+          {
+            "targetStateId": "shopping",
+            "buttonLabel": "Shopping 🛍️",
+            "buttonIcon": "🛍️"
+          }
+        ]
+      },
+      {
+        "id": "restaurant",
+        "name": "Restaurant Scenario",
+        "systemPrompt": "You are a Spanish waiter at a traditional restaurant in Madrid. Help the user practice ordering food in Spanish. Only speak Spanish. Be patient and helpful.",
+        "prompt": "Bienvenido a nuestro restaurante. Aquí tiene el menú. ¿Qué desea ordenar?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "greeting",
+            "buttonLabel": "Back to Start 🔙",
+            "buttonIcon": "🔙"
+          },
+          {
+            "targetStateId": "shopping",
+            "buttonLabel": "Go Shopping 🛍️",
+            "buttonIcon": "🛍️"
+          }
+        ]
+      },
+      {
+        "id": "travel",
+        "name": "Travel Scenario",
+        "systemPrompt": "You are a helpful person at a train station in Barcelona. The user is a tourist asking for directions and travel information. Only speak Spanish. Be friendly and clear.",
+        "prompt": "Hola, bienvenido a Barcelona. ¿Necesita ayuda con el tren o el metro?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "greeting",
+            "buttonLabel": "Back to Start 🔙",
+            "buttonIcon": "🔙"
+          },
+          {
+            "targetStateId": "restaurant",
+            "buttonLabel": "Find Restaurant 🍽️",
+            "buttonIcon": "🍽️"
+          }
+        ]
+      },
+      {
+        "id": "shopping",
+        "name": "Shopping Scenario",
+        "systemPrompt": "You are a shopkeeper at a clothing store in Valencia. Help the user practice shopping vocabulary in Spanish. Only speak Spanish. Be enthusiastic about helping them find clothes.",
+        "prompt": "¡Buenos días! ¿Busca algo en particular hoy? Tenemos ropa muy bonita.",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "greeting",
+            "buttonLabel": "Back to Start 🔙",
+            "buttonIcon": "🔙"
+          },
+          {
+            "targetStateId": "travel",
+            "buttonLabel": "Go to Station ✈️",
+            "buttonIcon": "✈️"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "author": "george-jiang-medamerica",
+    "created": "2025-01-21",
+    "downloads": 0,
+    "rating": 0,
+    "githubUrl": "https://github.com/george-jiang-medamerica/mobile-llm-community/blob/main/community-flows/language-learning/spanish-conversation.json"
+  }
+}

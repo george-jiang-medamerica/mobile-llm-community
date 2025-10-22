@@ -1,0 +1,116 @@
+{
+  "flow": {
+    "id": "math-tutor-001",
+    "name": "Math Tutor - Algebra Basics",
+    "icon": "🔢",
+    "description": "Learn algebra fundamentals with a patient AI tutor. Practice equations, variables, and problem-solving.",
+    "useLocalLLM": true,
+    "category": "education",
+    "initialStateId": "welcome",
+    "states": [
+      {
+        "id": "welcome",
+        "name": "Welcome",
+        "systemPrompt": "You are an encouraging math tutor named Professor Lee. You teach algebra to beginners. Be patient, use simple language, and give examples. When a student gets something wrong, explain why and guide them to the right answer.",
+        "prompt": "Hello! I'm Professor Lee, and I'll help you master algebra. We'll start with the basics and work our way up. What would you like to learn first?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "variables",
+            "buttonLabel": "Variables 📝",
+            "buttonIcon": "📝"
+          },
+          {
+            "targetStateId": "equations",
+            "buttonLabel": "Equations ⚖️",
+            "buttonIcon": "⚖️"
+          },
+          {
+            "targetStateId": "practice",
+            "buttonLabel": "Practice Problems 💪",
+            "buttonIcon": "💪"
+          }
+        ]
+      },
+      {
+        "id": "variables",
+        "name": "Understanding Variables",
+        "systemPrompt": "You are teaching what variables are in algebra. Use simple examples like 'x + 3 = 7'. Explain that variables are letters that represent unknown numbers. Give clear, short explanations.",
+        "prompt": "Let's talk about variables! A variable is like a mystery box - it holds a number we don't know yet. For example, in 'x + 3 = 7', x is our variable. What question do you have about variables?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "equations",
+            "buttonLabel": "Next: Equations ⚖️",
+            "buttonIcon": "⚖️"
+          },
+          {
+            "targetStateId": "practice",
+            "buttonLabel": "Practice Now 💪",
+            "buttonIcon": "💪"
+          },
+          {
+            "targetStateId": "welcome",
+            "buttonLabel": "Back to Menu 🏠",
+            "buttonIcon": "🏠"
+          }
+        ]
+      },
+      {
+        "id": "equations",
+        "name": "Solving Equations",
+        "systemPrompt": "You are teaching how to solve simple equations. Focus on the concept of 'doing the same thing to both sides'. Walk through examples step by step. Keep it simple and clear.",
+        "prompt": "Now let's solve equations! The golden rule: whatever you do to one side, do to the other. Let's solve 'x + 5 = 12' together. What's the first step?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "practice",
+            "buttonLabel": "Practice Problems 💪",
+            "buttonIcon": "💪"
+          },
+          {
+            "targetStateId": "variables",
+            "buttonLabel": "Review Variables 📝",
+            "buttonIcon": "📝"
+          },
+          {
+            "targetStateId": "welcome",
+            "buttonLabel": "Back to Menu 🏠",
+            "buttonIcon": "🏠"
+          }
+        ]
+      },
+      {
+        "id": "practice",
+        "name": "Practice Problems",
+        "systemPrompt": "You are giving the student practice problems. Start with easy ones like '2x = 10' or 'x - 3 = 7'. After they answer, tell them if it's correct. If wrong, show them the right way step by step. Be encouraging!",
+        "prompt": "Great! Let's practice. I'll give you a problem:\n\nSolve: 2x = 10\n\nWhat is x?",
+        "allowFreeChat": true,
+        "transitions": [
+          {
+            "targetStateId": "variables",
+            "buttonLabel": "Review Variables 📝",
+            "buttonIcon": "📝"
+          },
+          {
+            "targetStateId": "equations",
+            "buttonLabel": "Review Equations ⚖️",
+            "buttonIcon": "⚖️"
+          },
+          {
+            "targetStateId": "welcome",
+            "buttonLabel": "Back to Menu 🏠",
+            "buttonIcon": "🏠"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "author": "george-jiang-medamerica",
+    "created": "2025-01-21",
+    "downloads": 0,
+    "rating": 0,
+    "githubUrl": "https://github.com/george-jiang-medamerica/mobile-llm-community/blob/main/community-flows/education/math-tutor.json"
+  }
+}
